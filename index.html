@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Kratos Cyber Academy | Siber Güvenlik & Yazılım Eğitimi</title>
+    <!-- Google Fonts & Font Awesome 6 -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', 'Syne', sans-serif;
+            background-color: #05050A;
+            color: #edf2ff;
+            overflow-x: hidden;
+        }
+
+        /* ----- EPİK ARKA PLAN ----- */
+        .cyber-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: radial-gradient(ellipse at 30% 40%, #0a0c1a, #000000);
+        }
+
+        .cyber-bg::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: repeating-linear-gradient(0deg, rgba(0,255,255,0.02) 0px, rgba(0,255,255,0.02) 1px, transparent 1px, transparent 12px);
+            pointer-events: none;
+        }
+
+        .glow-orb {
+            position: fixed;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, rgba(0, 255, 255, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+            border-radius: 50%;
+            filter: blur(60px);
+            z-index: -1;
+            animation: floatOrb 18s infinite alternate ease-in-out;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(-10%, -10%) scale(1); opacity: 0.6; }
+            100% { transform: translate(20%, 20%) scale(1.3); opacity: 0.9; }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+        }
+
+        /* NAVBAR - futuristik */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.8rem 0;
+            flex-wrap: wrap;
+            border-bottom: 2px solid rgba(0, 255, 255, 0.25);
+            backdrop-filter: blur(12px);
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 0 0 32px 32px;
+            margin-bottom: 1rem;
+        }
+
+        .logo h1 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            background: linear-gradient(125deg, #00ffff, #ff4dff, #3a86ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+        }
+
+        .logo p {
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            color: #8ab3ff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            font-weight: 600;
+        }
+
+        .nav-links a {
+            color: #eef5ff;
+            text-decoration: none;
+            transition: 0.3s;
+            font-size: 1.05rem;
+        }
+
+        .nav-links a:hover {
+            color: #0ff;
+            text-shadow: 0 0 10px cyan;
+        }
+
+        /* HERO - patlayıcı */
+        .hero {
+            padding: 4rem 0 2.5rem;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 3.6rem;
+            font-weight: 900;
+            background: linear-gradient(to right, #ffffff, #0ff, #c084fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: glitchText 1.2s ease;
+        }
+
+        @keyframes glitchText {
+            0% { text-shadow: -2px 0 red, 2px 0 blue; opacity: 0.8; }
+            100% { text-shadow: none; }
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-top: 1rem;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 500;
+            color: #cbd5ff;
+        }
+
+        .slogan {
+            margin-top: 1.5rem;
+            font-size: 1.3rem;
+            font-weight: 500;
+            background: rgba(0, 255, 255, 0.1);
+            display: inline-block;
+            padding: 0.7rem 2rem;
+            border-radius: 60px;
+            backdrop-filter: blur(8px);
+            border: 1px solid cyan;
+        }
+
+        /* ÇOCUK BANNER - ultra modern */
+        .child-banner {
+            background: linear-gradient(115deg, #0a142b, #010514);
+            margin: 2.5rem auto;
+            padding: 2.5rem;
+            border-radius: 70px;
+            text-align: center;
+            border: 1px solid rgba(0, 255, 255, 0.7);
+            box-shadow: 0 30px 40px -15px rgba(0, 255, 255, 0.2);
+            transition: all 0.4s;
+        }
+
+        .child-banner:hover {
+            transform: scale(1.01);
+            border-color: #ff4dff;
+            box-shadow: 0 0 35px rgba(255, 0, 255, 0.3);
+        }
+
+        .child-banner h3 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFD966, #FFB347);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* toggle butonlar */
+        .sub-toggle {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 3rem 0 2.5rem;
+        }
+
+        .toggle-btn {
+            background: rgba(10, 20, 40, 0.8);
+            border: 1.5px solid rgba(0, 255, 255, 0.5);
+            padding: 1rem 2.8rem;
+            font-size: 1.4rem;
+            font-weight: 800;
+            border-radius: 80px;
+            cursor: pointer;
+            color: #f0f3fa;
+            backdrop-filter: blur(8px);
+            transition: 0.25s;
+            font-family: inherit;
+        }
+
+        .toggle-btn.active {
+            background: #0ff;
+            color: #000;
+            box-shadow: 0 0 25px cyan;
+            border-color: white;
+        }
+
+        /* PLAN KARTLARI - çok iyi tasarım */
+        .plans-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2.2rem;
+            margin: 2rem 0;
+        }
+
+        .plan-card {
+            background: rgba(8, 14, 26, 0.75);
+            backdrop-filter: blur(16px);
+            border-radius: 48px;
+            padding: 2rem 1.8rem;
+            width: 320px;
+            border: 1px solid rgba(0, 255, 255, 0.4);
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .plan-card::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0,255,255,0.1), transparent);
+            opacity: 0;
+            transition: 0.5s;
+        }
+
+        .plan-card:hover::before {
+            opacity: 0.5;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: #ff44ee;
+            box-shadow: 0 30px 45px -12px #00ffff80;
+        }
+
+        .discount-badge {
+            background: linear-gradient(95deg, #ff416c, #ff4b2b);
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            border-radius: 60px;
+            font-weight: 800;
+            margin-bottom: 1.2rem;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .plan-title {
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin: 1rem 0;
+            line-height: 1.3;
+        }
+
+        .price-item {
+            margin: 0.9rem 0;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 0.6rem;
+            border-radius: 30px;
+            font-weight: 500;
+        }
+
+        /* iletişim ve koşullar */
+        .contact-section, .terms-section {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(12px);
+            border-radius: 60px;
+            padding: 2rem 2rem;
+            margin: 3rem 0;
+            border: 1px solid rgba(0, 255, 255, 0.4);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1.5rem 0;
+        }
+
+        .contact-card {
+            background: #0e1a2fcc;
+            padding: 1.2rem 2rem;
+            border-radius: 40px;
+            flex: 1;
+            text-align: center;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .whatsapp-alert {
+            background: #25d36620;
+            border-left: 8px solid #25d366;
+            padding: 1.2rem;
+            border-radius: 30px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid cyan;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 880px) {
+            .container {
+                padding: 0 1.2rem;
+            }
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            .nav-links {
+                gap: 1.2rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            .hero p {
+                font-size: 1.1rem;
+            }
+            .plan-card {
+                width: 100%;
+                max-width: 340px;
+            }
+            .toggle-btn {
+                padding: 0.7rem 1.5rem;
+                font-size: 1rem;
+            }
+            .child-banner h3 {
+                font-size: 1.6rem;
+            }
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        .plan-card, .child-banner, .contact-section {
+            animation: fadeUp 0.7s ease backwards;
+        }
+    </style>
+</head>
+<body>
+<div class="cyber-bg"></div>
+<div class="glow-orb" style="top: -10%; left: -10%;"></div>
+<div class="glow-orb" style="bottom: -20%; right: -10%; background: radial-gradient(circle, rgba(255,0,200,0.1), transparent);"></div>
+
+<div class="container">
+    <nav class="navbar">
+        <div class="logo">
+            <h1>KRATOS CYBER</h1>
+            <p>ACADEMY & INTELLIGENCE</p>
+        </div>
+        <div class="nav-links">
+            <a href="#">ANA SAYFA</a>
+            <a href="#subscriptions">ABONELİKLER</a>
+            <a href="#contact">İLETİŞİM</a>
+            <a href="#terms">KOŞULLAR</a>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <h2>Siber Dünyayı Öğretir, Geleceğinizi Koruruz.</h2>
+        <p>Yazılım, Etik Hackerlık ve Dijital İstihbarat Çözümleri</p>
+        <div class="slogan">⚡ Geleceğin Siber Gücü ⚡</div>
+    </div>
+
+    <!-- çocuk özel mesajı -->
+    <div class="child-banner">
+        <h3><i class="fas fa-laptop-code"></i> Çocuğunuz İçin Yazılım Kursu Mu Arıyorsunuz?</h3>
+        <p style="font-size:1.3rem; margin-top: 12px;"><strong>Tam Yerindesiniz!</strong> 🚀 Çocuğunuz Özel Hocalarımızla Beraber Canlı Derslerimize Katılabilir.</p>
+        <p style="margin-top: 10px;"><i class="fab fa-whatsapp"></i> Hemen WhatsApp'tan bilgi alın!</p>
+    </div>
+
+    <!-- ABONELİKLER -->
+    <div id="subscriptions" style="margin: 1rem 0;">
+        <h2 style="text-align: center; font-size: 2.8rem; font-weight: 800;">🔥 ÖZEL PAKETLER</h2>
+        <div class="sub-toggle">
+            <button id="btnEdu" class="toggle-btn active">🎓 ÖĞRENİM</button>
+            <button id="btnSec" class="toggle-btn">🛡️ GÜVENLİK</button>
+        </div>
+        <div id="eduPlans" class="plans-container"></div>
+        <div id="secPlans" class="plans-container" style="display: none;"></div>
+    </div>
+
+    <!-- İLETİŞİM -->
+    <div id="contact" class="contact-section">
+        <h2><i class="fas fa-globe"></i> BİZE ULAŞIN</h2>
+        <div class="contact-info">
+            <div class="contact-card"><i class="fas fa-phone-alt"></i> <br> <strong>+58 426 418 21 25</strong></div>
+            <div class="contact-card"><i class="fas fa-envelope"></i> <br> taeturkish@gmail.com</div>
+            <div class="contact-card"><i class="fas fa-building"></i> <br> Kuruluş: <strong>2021</strong></div>
+        </div>
+        <div class="whatsapp-alert">
+            <i class="fab fa-whatsapp" style="font-size: 1.7rem; margin-right: 12px;"></i> 
+            📞 Aramalara cevap veremiyoruz, lütfen WhatsApp'tan ulaşınız! 💬
+        </div>
+    </div>
+
+    <!-- KULLANIM KOŞULLARI -->
+    <div id="terms" class="terms-section">
+        <h2><i class="fas fa-scale-balanced"></i> Kullanım Koşulları</h2>
+        <div class="terms-text" style="margin-top: 1rem; line-height: 1.7;">
+            <p>🔹 Satın alınan dijital eğitim materyallerinde iade yoktur.</p>
+            <p>🔹 Eğitimler bilgilendirme amaçlıdır, etik kullanım esastır.</p>
+            <p>🔹 Hocalarımız istediği zaman canlı dersler yapabilir. Duyuruları takip edin.</p>
+            <p>🔹 Tüm içerikler Kratos Cyber Academy & Intelligence'a aittir.</p>
+        </div>
+    </div>
+    <footer>
+        <p>© 2025 Kratos Cyber Academy — Siber Dünyayı Öğretir, Geleceğinizi Koruruz.</p>
+    </footer>
+</div>
+
+<script>
+    // ÖĞRENİM PAKETLERİ (1.,2.,3. kanal YAZISI YOK sadece isim)
+    const learningPlans = [
+        { name: "Temel Yazılım & Siber Akademi", weekly: "42 TL", monthly: "140 TL", yearly: "1.400 TL" },
+        { name: "Orta Seviye Yazılım & Siber Gelişim", weekly: "70 TL", monthly: "245 TL", yearly: "2.100 TL" },
+        { name: "Yüksek Seviye Yazılım & Uzmanlık", weekly: "105 TL", monthly: "420 TL", yearly: "5.460 TL" }
+    ];
+
+    // GÜVENLİK PAKETLERİ
+    const securityPlans = [
+        { name: "Sosyal Medya & Oyun Hesapları Kanalı", weekly: "50 TL", monthly: "150 TL", yearly: "1.200 TL" },
+        { name: "Tam Oyun Platform Kanalı", weekly: "120 TL", monthly: "400 TL", yearly: "3.500 TL" },
+        { name: "Şirket Koruma Kanalı", weekly: "750 TL", monthly: "2.500 TL", yearly: "25.000 TL" }
+    ];
+
+    function createCards(plans, discountMsg = "🔥 %30 İNDİRİM 🔥") {
+        let html = '';
+        for (let p of plans) {
+            html += `
+                <div class="plan-card">
+                    <div class="discount-badge">${discountMsg}</div>
+                    <div class="plan-title">${p.name}</div>
+                    <div class="price-item"><i class="far fa-calendar-week"></i> Haftalık: ${p.weekly}</div>
+                    <div class="price-item"><i class="far fa-calendar-alt"></i> Aylık: ${p.monthly}</div>
+                    <div class="price-item"><i class="far fa-calendar-plus"></i> Yıllık: ${p.yearly}</div>
+                    <hr style="margin: 1rem 0; border-color:cyan;">
+                    <i class="fas fa-shield-haltered"></i> Premium destek
+                </div>
+            `;
+        }
+        return html;
+    }
+
+    const eduContainer = document.getElementById('eduPlans');
+    const secContainer = document.getElementById('secPlans');
+
+    // EN ÜSTTEKİ "%30 İNDİRİM YAZISI KALDIRILDI" sadece kartların içinde badge var.
+    eduContainer.innerHTML = createCards(learningPlans, "🎓 %30 İNDİRİM");
+    secContainer.innerHTML = createCards(securityPlans, "🛡️ %30 İNDİRİM");
+
+    const btnEdu = document.getElementById('btnEdu');
+    const btnSec = document.getElementById('btnSec');
+    const eduDiv = document.getElementById('eduPlans');
+    const secDiv = document.getElementById('secPlans');
+
+    function setActive(which) {
+        if(which === 'edu') {
+            btnEdu.classList.add('active');
+            btnSec.classList.remove('active');
+            eduDiv.style.display = 'flex';
+            secDiv.style.display = 'none';
+        } else {
+            btnSec.classList.add('active');
+            btnEdu.classList.remove('active');
+            eduDiv.style.display = 'none';
+            secDiv.style.display = 'flex';
+        }
+    }
+
+    btnEdu.addEventListener('click', () => setActive('edu'));
+    btnSec.addEventListener('click', () => setActive('sec'));
+    setActive('edu');
+
+    // smooth scroll
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', function(e) {
+            const hash = this.getAttribute('href');
+            if(hash && hash !== '#') {
+                e.preventDefault();
+                const target = document.querySelector(hash);
+                if(target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // mobil harika görünsün diye ekstra dokunuş
+    const styleAdd = document.createElement('style');
+    styleAdd.textContent = `
+        .plan-card, .contact-card, .child-banner {
+            will-change: transform;
+        }
+        .contact-card:hover {
+            background: #0ff22a20;
+            border: 1px solid cyan;
+        }
+        .toggle-btn:active {
+            transform: scale(0.97);
+        }
+    `;
+    document.head.appendChild(styleAdd);
+</script>
+</body>
+</html>
